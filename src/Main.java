@@ -44,5 +44,31 @@ class GameFrame extends JFrame {
             });
             difficultyPanel.add(button, gbc);
         }
+        gamePanel = new GamePanel(() -> cardLayout.show(container, "menu"));
+
+        container.add(difficultyPanel, "menu");
+        container.add(gamePanel, "game");
+
+        add(container);
+        setVisible(true);
     }
 }
+class BackgroundPanel extends JPanel {
+    private Image backgroundImage;
+
+    public BackgroundPanel(String path) {
+        try {
+            backgroundImage = new ImageIcon(getClass().getResource(path)).getImage();
+        } catch (Exception e) {
+            System.err.println("Background image not found: " + path);
+        }
+    }
+    @Override
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        if (backgroundImage != null) {
+            g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+        }
+    }
+
+    }

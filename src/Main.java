@@ -26,5 +26,23 @@ class GameFrame extends JFrame {
         container = new JPanel(cardLayout);
 
         // Background image menu
+        BackgroundPanel difficultyPanel = new BackgroundPanel("/background.jpg");
+        difficultyPanel.setLayout(new GridBagLayout());
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.insets = new Insets(10, 10, 10, 10);
+
+        String[] difficulties = {"Easy", "Normal", "Hard"};
+        for (String difficulty : difficulties) {
+            JButton button = new JButton(difficulty);
+            button.setFont(new Font("Arial", Font.BOLD, 24));
+            button.setFocusable(false);
+            button.addActionListener(e -> {
+                gamePanel.setDifficulty(difficulty);
+                cardLayout.show(container, "game");
+                gamePanel.requestFocusInWindow();
+                gamePanel.startGame();
+            });
+            difficultyPanel.add(button, gbc);
+        }
     }
 }

@@ -141,3 +141,58 @@ private void loadHighScore() {
         highScore = 0;
     }
 }
+private void saveHighScore() {
+    String file = "highscore_" + difficulty.toLowerCase() + ".dat";
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+        writer.write(String.valueOf(highScore));
+    } catch (IOException e) {
+        e.printStackTrace();
+    }
+}
+private Rectangle generateObstacle() {
+    int lane = rand.nextInt(3);
+    return new Rectangle(laneX[lane] + 400, GROUND_Y - 40, 30, 40);
+}
+
+private Rectangle generateCoin() {
+    int lane = rand.nextInt(3);
+    return new Rectangle(laneX[lane] + 405, GROUND_Y - 100, 20, 20);
+}
+@Override
+protected void paintComponent(Graphics g) {
+    super.paintComponent(g);
+    if (backgroundImage != null) {
+        g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
+    } else {
+        setBackground(Color.CYAN);
+    }
+
+    g.setColor(new Color(7, 83, 5));
+    g.fillRect(0, GROUND_Y, getWidth(), 100);
+
+    g.setColor(Color.RED);
+    g.fillRect(player.x, player.y, player.width, player.height);
+
+    g.setColor(Color.white);
+    for (Rectangle obs : obstacles) {
+        g.fillRect(obs.x, obs.y, obs.width, obs.height);
+    }
+
+    g.setColor(Color.orange);
+    for (Rectangle coin : coins) {
+        g.fillOval(coin.x, coin.y, coin.width, coin.height);
+    }
+
+    g.setColor(Color.BLACK);
+    g.setFont(new Font("Arial", Font.BOLD, 20));
+    g.drawString("Score: " + score, 10, 30);
+    g.drawString("High Score (" + difficulty + "): " + highScore, 10, 60);
+
+    if (gameOver) {
+        g.setColor(Color.RED);
+        g.setFont(new Font("Arial", Font.BOLD, 36));
+        g.drawString("GAME OVER", 300, 150);
+        g.setFont(new Font("Arial", Font.PLAIN, 20));
+        g.drawString("Press R to Restart or M for Menu", 250, 190);
+    }
+}

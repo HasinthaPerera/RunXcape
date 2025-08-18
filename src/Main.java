@@ -83,5 +83,19 @@ class GamePanel extends JPanel implements ActionListener,KeyListener {
     private ArrayList<Rectangle> coins = new ArrayList<>();
     private Random rand = new Random();
 
+    private Timer timer;
+    private int velocityY = 0;
+    private boolean jumping = false;
+    private boolean gameOver = false;
+    private int currentLane;
+
+    private int score = 0;
+    private int highScore = 0;
+    private String difficulty = "Easy";
+
+    private int score = 0;
+    private int highScore = 0;
+    private String difficulty = "Easy";
+
 
 }

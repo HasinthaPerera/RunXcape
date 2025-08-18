@@ -97,5 +97,47 @@ class GamePanel extends JPanel implements ActionListener,KeyListener {
     private int highScore = 0;
     private String difficulty = "Easy";
 
+    public void setDifficulty(String difficulty) {
+        this.difficulty = difficulty;
+        switch (difficulty.toLowerCase()) {
+            case "easy":
+                obstacleSpeed = 4;
+                jumpStrength = -15;
+                break;
+            case "normal":
+                obstacleSpeed = 10;
+                jumpStrength = -16;
+                break;
+            case "hard":
+                obstacleSpeed = 20;
+                jumpStrength = -15;
+                break;
+        }
+        loadHighScore();
+    }
+    public void startGame() {
+        obstacles.clear();
+        coins.clear();
+        currentLane = 1;
+        player = new Rectangle(laneX[currentLane], GROUND_Y - PLAYER_HEIGHT, PLAYER_WIDTH, PLAYER_HEIGHT);
+        velocityY = 0;
+        jumping = false;
+        gameOver = false;
+        score = 0;
 
+        obstacles.add(generateObstacle());
+        coins.add(generateCoin());
+
+        if (timer != null) timer.stop();
+        timer = new Timer(15, this);
+        timer.start();
+    }
+}
+private void loadHighScore() {
+    String file = "highscore_" + difficulty.toLowerCase() + ".dat";
+    try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        highScore = Integer.parseInt(reader.readLine());
+    } catch (Exception e) {
+        highScore = 0;
+    }
 }

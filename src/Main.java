@@ -72,3 +72,16 @@ class BackgroundPanel extends JPanel {
     }
 
     }
+class GamePanel extends JPanel implements ActionListener,KeyListener {
+    private final int GROUND_Y=300;
+    private final int PLAYER_WIDTH = 30;
+    private final int PLAYER_HEIGHT = 50;
+    private final int[] laneX = {200, 300, 400};
+
+    private Rectangle player;
+    private ArrayList<Rectangle> obstacles = new ArrayList<>();
+    private ArrayList<Rectangle> coins = new ArrayList<>();
+    private Random rand = new Random();
+
+
+}

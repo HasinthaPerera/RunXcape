@@ -249,3 +249,9 @@ public void actionPerformed(ActionEvent e) {
             toAddCoins.add(generateCoin());
         }
     }
+    coins.removeAll(toRemoveCoins);
+    coins.addAll(toAddCoins);
+
+    score++;
+    repaint();
+}

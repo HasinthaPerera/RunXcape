@@ -226,3 +226,26 @@ public void actionPerformed(ActionEvent e) {
                 highScore = score;
                 saveHighScore();
             }
+        }
+    }
+
+    obstacles.removeAll(toRemoveObs);
+    obstacles.addAll(toAddObs);
+
+    ArrayList<Rectangle> toRemoveCoins = new ArrayList<>();
+    ArrayList<Rectangle> toAddCoins = new ArrayList<>();
+
+    for (Rectangle coin : new ArrayList<>(coins)) {
+        coin.x -= obstacleSpeed;
+
+        if (coin.x + coin.width < 0) {
+            toRemoveCoins.add(coin);
+            toAddCoins.add(generateCoin());
+        }
+
+        if (player.intersects(coin)) {
+            toRemoveCoins.add(coin);
+            score += 50;
+            toAddCoins.add(generateCoin());
+        }
+    }

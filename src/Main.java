@@ -208,3 +208,21 @@ public void actionPerformed(ActionEvent e) {
         velocityY = 0;
         jumping = false;
     }
+    ArrayList<Rectangle> toRemoveObs = new ArrayList<>();
+    ArrayList<Rectangle> toAddObs = new ArrayList<>();
+
+    for (Rectangle obs : new ArrayList<>(obstacles)) {
+        obs.x -= obstacleSpeed;
+
+        if (obs.x + obs.width < 0) {
+            toRemoveObs.add(obs);
+            toAddObs.add(generateObstacle());
+        }
+
+        if (player.intersects(obs) && player.y + player.height >= obs.y) {
+            gameOver = true;
+            timer.stop();
+            if (score > highScore) {
+                highScore = score;
+                saveHighScore();
+            }

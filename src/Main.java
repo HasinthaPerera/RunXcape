@@ -101,8 +101,8 @@ class GamePanel extends JPanel implements ActionListener,KeyListener {
         this.difficulty = difficulty;
         switch (difficulty.toLowerCase()) {
             case "easy":
-                obstacleSpeed = 4;
-                jumpStrength = -15;
+                obstacleSpeed = 7;
+                jumpStrength = -14;
                 break;
             case "normal":
                 obstacleSpeed = 10;

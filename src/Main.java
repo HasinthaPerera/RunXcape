@@ -255,3 +255,30 @@ public void actionPerformed(ActionEvent e) {
     score++;
     repaint();
 }
+@Override public void keyPressed(KeyEvent e) {
+    if (gameOver) {
+        if (e.getKeyCode() == KeyEvent.VK_R) {
+            startGame();
+        } else if (e.getKeyCode() == KeyEvent.VK_M) {
+            if (timer != null) timer.stop();
+            onReturnToMenu.run();
+        }
+    } else {
+        if (e.getKeyCode() == KeyEvent.VK_SPACE && !jumping) {
+            jumping = true;
+            velocityY = jumpStrength;
+        }
+        if (e.getKeyCode() == KeyEvent.VK_LEFT && currentLane > 0) {
+            currentLane--;
+            player.x = laneX[currentLane];
+        }
+        if (e.getKeyCode() == KeyEvent.VK_RIGHT && currentLane < 2) {
+            currentLane++;
+            player.x = laneX[currentLane];
+        }
+    }
+}
+
+@Override public void keyReleased(KeyEvent e) {}
+@Override public void keyTyped(KeyEvent e) {}
+}

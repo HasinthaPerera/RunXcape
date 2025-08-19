@@ -196,3 +196,15 @@ protected void paintComponent(Graphics g) {
         g.drawString("Press R to Restart or M for Menu", 250, 190);
     }
 }
+@Override
+public void actionPerformed(ActionEvent e) {
+    if (gameOver) return;
+
+    velocityY += 1;
+    player.y += velocityY;
+
+    if (player.y >= GROUND_Y - PLAYER_HEIGHT) {
+        player.y = GROUND_Y - PLAYER_HEIGHT;
+        velocityY = 0;
+        jumping = false;
+    }
